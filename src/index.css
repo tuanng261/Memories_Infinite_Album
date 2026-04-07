@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-handwriting: "Caveat", cursive;
+  --font-typewriter: "Special Elite", monospace;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #e8751a;
+  background-image: 
+    /* Paper creases */
+    linear-gradient(90deg, transparent 49%, rgba(0,0,0,0.1) 50%, rgba(255,255,255,0.1) 51%, transparent 52%),
+    linear-gradient(0deg, transparent 49%, rgba(0,0,0,0.05) 50%, rgba(255,255,255,0.05) 51%, transparent 52%),
+    /* Grunge/noise */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E"),
+    /* Orange gradient */
+    linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #c2410c 100%);
+  background-size: 100vw 100vh, 100vw 100vh, 200px 200px, cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.sticker {
+  border: 6px solid white;
+  border-radius: 12px;
+  box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+}
+
+.text-stroke {
+  -webkit-text-stroke: 2px #1e3a8a;
+  color: #fdfbf7;
+}
+
+.text-3d-texture {
+  color: #fdfbf7;
+  -webkit-text-stroke: 2px #2c2b27;
+  text-shadow: 
+    1px 1px 0 #2c2b27,
+    2px 2px 0 #2c2b27,
+    3px 3px 0 #2c2b27,
+    4px 4px 0 #2c2b27,
+    5px 5px 0 #2c2b27,
+    6px 6px 0 #2c2b27,
+    7px 7px 0 #2c2b27,
+    8px 8px 0 #2c2b27,
+    9px 9px 0 #2c2b27,
+    10px 10px 0 #2c2b27,
+    11px 11px 0 #2c2b27,
+    12px 12px 0 #2c2b27,
+    13px 13px 0 #2c2b27,
+    14px 14px 0 #2c2b27,
+    15px 15px 0 #2c2b27,
+    20px 20px 15px rgba(0,0,0,0.5);
+}
+
+.organic-paper {
+  background-color: #fdfbf7;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 2px 5px 15px rgba(0,0,0,0.08), inset 0 0 20px rgba(139, 115, 85, 0.05);
+}
+
+.torn-edge {
+  clip-path: polygon(
+    0% 2%, 5% 0%, 10% 3%, 15% 0%, 20% 4%, 25% 0%, 30% 2%, 35% 0%, 40% 3%, 45% 0%, 50% 2%, 55% 0%, 60% 4%, 65% 0%, 70% 2%, 75% 0%, 80% 3%, 85% 0%, 90% 2%, 95% 0%, 100% 3%,
+    100% 97%, 95% 100%, 90% 98%, 85% 100%, 80% 97%, 75% 100%, 70% 98%, 65% 100%, 60% 96%, 55% 100%, 50% 98%, 45% 100%, 40% 97%, 35% 100%, 30% 98%, 25% 100%, 20% 96%, 15% 100%, 10% 97%, 5% 100%, 0% 98%
+  );
+}
+
+.ink-blend {
+  mix-blend-mode: multiply;
+  filter: contrast(1.1) sepia(0.2);
+}
+
+.stamp-effect {
+  mask-image: radial-gradient(circle at 5px 5px, transparent 5px, black 5.5px);
+  mask-size: 16px 16px;
+  mask-position: -5px -5px;
+  -webkit-mask-image: radial-gradient(circle at 5px 5px, transparent 5px, black 5.5px);
+  -webkit-mask-size: 16px 16px;
+  -webkit-mask-position: -5px -5px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(5deg); }
+  66% { transform: translateY(10px) rotate(-5deg); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}

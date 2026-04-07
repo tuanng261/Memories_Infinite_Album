@@ -1,0 +1,5 @@
+{
+  "name": "Memories Canvas",
+  "description": "An infinite 3D fly-through experience of polaroid-style photo memories, organized by month.",
+  "requestFramePermissions": []
+}
